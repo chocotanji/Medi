@@ -65,7 +65,6 @@ const state = {
   ],
   taken: new Set([
     ...[1, 2, 4].flatMap((day) => ["9 AM", "12 PM", "6 PM"].flatMap((time) => ["sertraline", "concerta"].map((id) => `2026-10-0${day}:${time}:${id}`))),
-    "2026-10-05:9 AM:sertraline",
   ]),
   mood: 3,
   moodCaptions: ["Take it gently today.", "One step at a time.", "Today feels okay.", "Today is a good day.", "You're feeling great."],

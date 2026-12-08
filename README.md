@@ -6,7 +6,6 @@ The Arduino's confirmation button marks the next untaken dose on the app's **Tod
 
 1. Connect the medication box to the computer over USB.
 2. In Arduino IDE, install **Arduino_SensorKit** from Library Manager and upload `SmartMedicationBox1.ino`.
-   - Keep `DEBUG_SERIAL` set to `false`; the app expects JSON-only serial output.
    - Close Arduino IDE's Serial Monitor.
 3. Start the app:
 
@@ -19,6 +18,6 @@ The backend automatically connects to one uniquely identified Arduino USB serial
 
 ## Button behavior
 
-The updated reminder sketch sends a JSON line once per second, including `buttonPressCount`. The count increases only after the reminder's light and movement steps, the two-second button delay, and a 400 ms button hold. Each new count marks the next untaken dose for today as taken on the **Today** screen. The backend also recognizes `STATE -> DONE` from an already-uploaded version of the sketch, so it can process successful confirmations before you re-upload the updated JSON version.
+The OLED uses a larger bold font and shows “Take the pill now.” The demo starts the kit's buzzer after a 5-second startup delay. Hold the button for 400 ms to confirm a dose; the buzzer chirps, and the next reminder starts after a 3-second pause once the button is released. Repeat for all six doses. Each confirmation increments `buttonPressCount` in the JSON serial frames and marks the next untaken dose on the app's **Today** screen. All six Today checkboxes start unchecked for the demo.
 
-For testing, `TEST_REMINDER_AFTER_SECONDS` is currently set to 5 seconds. Run `npm test` for the serial protocol tests.
+Run `npm test` for the serial protocol tests.
