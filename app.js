@@ -813,6 +813,17 @@ function showPicker() {
   setScreen("pick");
 }
 
+async function syncLatestArduinoReading() {
+  try {
+    const response = await fetch("/api/sensors/latest");
+    if (!response.ok) throw new Error(`Request failed with status ${response.status}.`);
+    const { reading } = await response.json();
+    if (reading?.sensors) handleBoxButtonReading(reading.sensors);
+  } catch (error) {
+    console.error(`Unable to sync the latest Arduino reading: ${error.message}`);
+  }
+}
+
 function startArduinoEvents() {
   if (arduinoEvents) return;
   if (!("EventSource" in window)) {
@@ -820,6 +831,9 @@ function startArduinoEvents() {
     return;
   }
   arduinoEvents = new EventSource("/api/sensors/events");
+  arduinoEvents.addEventListener("open", () => {
+    void syncLatestArduinoReading();
+  });
   arduinoEvents.addEventListener("reading", (event) => {
     const reading = JSON.parse(event.data);
     handleBoxButtonReading(reading.sensors);
@@ -832,6 +846,7 @@ function startArduinoEvents() {
       console.error("Arduino event stream interrupted; the browser will retry automatically.");
     }
   });
+  void syncLatestArduinoReading();
 }
 
 app.addEventListener("input", (event) => {
