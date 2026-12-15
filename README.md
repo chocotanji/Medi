@@ -16,7 +16,7 @@ The Arduino's confirmation button marks the next untaken dose on the app's **Tod
    npm start
    ```
 
-The backend automatically connects to one uniquely identified Arduino USB serial port at `9600` baud. It checks at startup and continues checking while the app runs. If multiple Arduino ports are connected, it logs a warning and waits rather than choosing one arbitrarily. No connection or sensor-reading controls appear in the app.
+The backend automatically connects to one uniquely identified Arduino USB serial port at `9600` baud. It checks at startup and continues checking while the app runs. If multiple Arduino ports are connected, it logs a warning and waits rather than choosing one arbitrarily. The medication picker queries Health Canada's Drug Product Database after two or more characters are entered, and falls back to the built-in list if the service is unavailable. No connection or sensor-reading controls appear in the app.
 
 ## Button behavior
 
